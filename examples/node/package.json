@@ -23,6 +23,7 @@
   },
   "overrides": {
     "cross-spawn": "7.1.2",
-    "qs": "6.17.2"
+    "qs": "6.17.2",
+    "minimatch": "11.0.12"
   }
 }

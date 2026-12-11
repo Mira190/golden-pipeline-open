@@ -253,7 +253,7 @@ jobs:
         working-directory: ${{ inputs.working-directory }}
         env:
           REPORT_ONLY: ${{ needs.plan.outputs.presence-report-only == 'true' && '--report-only' || '' }}
-        run: golden presence --base "$BASE" --preset "$LANGUAGE" $REPORT_ONLY
+        run: golden presence --base "$BASE" --preset "$LANGUAGE" ${REPORT_ONLY:+"$REPORT_ONLY"}
 
       # Baseline coverage of the default branch travels through the Actions
       # cache: PRs can read caches written on their base branch, and nothing
