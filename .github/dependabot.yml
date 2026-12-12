@@ -12,6 +12,9 @@ updates:
     schedule: { interval: weekly }
     cooldown: { default-days: 7, semver-major-days: 14 }
     groups: { python: { patterns: ["*"] } }
+    # hatchling is only the build backend ([build-system] requires, a floor), and uv.lock does not pin it:
+    # Dependabot finds no previous version for it and the whole python group fails (InvalidUpdatedDependencies)
+    ignore: [{ dependency-name: hatchling }]
   - package-ecosystem: npm
     directory: /examples/node
     schedule: { interval: weekly }
