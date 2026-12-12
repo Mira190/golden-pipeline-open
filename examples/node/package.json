@@ -14,12 +14,12 @@
     "mutate": "stryker run"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@stryker-mutator/core": "10.0.0",
-    "@stryker-mutator/vitest-runner": "10.0.0",
-    "@vitest/coverage-v8": "4.1.12",
-    "typescript": "6.0.3",
-    "vitest": "4.1.12"
+    "@biomejs/biome": "2.6.10",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "cross-spawn": "7.1.2",
