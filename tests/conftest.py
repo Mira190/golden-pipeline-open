@@ -33,5 +33,8 @@ class GitRepo:
 @pytest.fixture
 def repo(tmp_path, monkeypatch) -> GitRepo:
     monkeypatch.chdir(tmp_path)
+    # A scratch repository must not use the parent Actions run's commit SHA.
+    monkeypatch.delenv("GITHUB_EVENT_PATH", raising=False)
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     return GitRepo(tmp_path)

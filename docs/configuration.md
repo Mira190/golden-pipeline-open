@@ -91,7 +91,7 @@ and was at least 7 days old when pinned.
 | lint | `uvx ruff@0.17.0 check --output-format=github .` |
 | typecheck | `uv run --with mypy==2.4.0 mypy .` |
 | test | `uv run --with pytest-cov==7.1.0 --with pytest-xdist==3.8.0 --with pytest-randomly==5.0.0 pytest -n auto -p randomly --cov --cov-report=xml:coverage.xml` |
-| mutation | `mutmut run $GOLDEN_MUTATE && mutmut export-cicd-stats` (mutmut 3.8.0) |
+| mutation | `mutmut run $GOLDEN_MUTATE && mutmut export-cicd-stats` (mutmut 3.10.0) |
 
 Requirements:
 
@@ -123,7 +123,8 @@ Compatibility notes (October 2026):
   has. Use TypeScript 6.0.x with Stryker.
 - Stryker's Vitest runner works with Vitest 4.x. With Vitest 5 it ran 0 tests per mutant in our
   drill.
-- The example project pins TypeScript 6.0.3 and Vitest 4.1.11.
+- The example project pins TypeScript 6.0.3 and Vitest 4.1.12. Dependabot defers
+  major updates of TypeScript, Vitest and its coverage provider until Stryker supports them.
 
 ### Go
 

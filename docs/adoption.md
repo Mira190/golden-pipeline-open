@@ -34,6 +34,7 @@ date. One bump upgrades the YAML and the gate logic together.
 **Security settings** (free for public repositories):
 
 - secret scanning with push protection
+- Dependency graph (required by dependency review; the gate fails closed if disabled)
 - Dependabot alerts
 - private vulnerability reporting
 - **Immutable releases**, if you publish releases yourself

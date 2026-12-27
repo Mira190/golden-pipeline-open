@@ -23,7 +23,7 @@ ZERO_SHA = "0" * 40
 PY_TEST_PLUGINS = (
     "--with pytest-cov==7.1.0 --with pytest-xdist==3.8.0 --with pytest-randomly==5.0.0"
 )
-MUTMUT = "uv run --with mutmut==3.8.0 mutmut"
+MUTMUT = "uv run --with mutmut==3.10.0 mutmut"
 GO_TOOLS = {
     "cobertura": "github.com/boumenot/gocover-cobertura@v1.5.0",
     "govulncheck": "golang.org/x/vuln/cmd/govulncheck@v1.9.0",
