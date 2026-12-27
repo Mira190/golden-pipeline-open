@@ -103,6 +103,8 @@ now has a regression test:
 | Missing mutation report | Stryker crashed on TypeScript 7; the gate printed "no mutants" and passed | missing report is an error (fail closed) |
 | Stryker + Vitest 5 | ran 0 tests per mutant; every mutant "survived" | example pinned to Vitest 4.1 / TypeScript 6.0; documented |
 | Test-presence annotations in monorepos | annotation paths relative to the project, so GitHub attached them to the wrong file | rewrite to repository-relative paths |
+| PR event leaked into scratch Git tests (December 2026) | local CLI tests tried to diff the parent PR base SHA, absent in the scratch repository | isolate GitHub event variables in the scratch fixture and test an explicit synthetic PR event |
+| mutmut 3.8 + pytest 9.2 (December 2026) | the mutation tool crashed on pytest’s removed `_nodeid` field instead of producing a report | pin mutmut 3.10.0 and rerun all three Python drill scenarios |
 
 ### Mutation testing the gates themselves
 

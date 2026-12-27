@@ -20,6 +20,14 @@ updates:
     schedule: { interval: weekly }
     cooldown: { default-days: 7, semver-major-days: 14 }
     groups: { node: { patterns: ["*"] } }
+    # StrykerJS 10 requires the TypeScript 6 compiler API and Vitest 4.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: vitest
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitest/coverage-v8"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: gomod
     directory: /examples/go
     schedule: { interval: weekly }

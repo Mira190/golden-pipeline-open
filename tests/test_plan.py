@@ -226,3 +226,15 @@ def test_cli_plan_writes_github_outputs(repo, monkeypatch, capsys):
     assert cli.main(["plan", "--language", "node"]) == 0
     assert "install-command=npm ci --ignore-scripts\n" in out.read_text()
     assert "### Golden plan (node)" in capsys.readouterr().out
+
+
+def test_cli_plan_uses_explicit_pr_event(repo, monkeypatch, capsys):
+    base = repo.commit({"README.md": "before"})
+    repo.commit({"README.md": "after"})
+    event = repo.root / "event.json"
+    event.write_text(json.dumps(pr_event(base).payload))
+    monkeypatch.setenv("GITHUB_EVENT_PATH", str(event))
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    assert cli.main(["plan", "--language", "python"]) == 0
+    assert json.loads(capsys.readouterr().out)["base"] == base
